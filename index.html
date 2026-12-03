@@ -1052,7 +1052,7 @@ function hms(sec) {
    ใช้โมเดลตัวเดียวกับตอนคำนวณล่วงหน้า ไม่งั้นเวกเตอร์อยู่คนละปริภูมิ เทียบกันไม่ได้ */
 /* เลขเวอร์ชันของไฟล์ข้อมูล — ต้องบวกเลขนี้ทุกครั้งที่สร้าง
    transcript-index.json / embeddings.* ใหม่ ไม่งั้นเบราว์เซอร์จะใช้ของเก่าที่แคชไว้ */
-const DATA_VERSION = "8";
+const DATA_VERSION = "9";
 const SEM_MODEL = "Xenova/paraphrase-multilingual-MiniLM-L12-v2";
 let SEM = null, SEM_PIPE = null, SEM_BUSY = false;
 const SEM_MAX = 40;
@@ -1325,26 +1325,33 @@ const P5_HINT = {
 };
 
 function p5DetectCols(table) {
-  // หาแถวหัวตาราง = แถวแรกที่ชน keyword อย่างน้อย 1 ตัว
-  let hr = -1, cols = { code: -1, comp: -1, level: -1, behavior: -1 };
-  for (let r = 0; r < Math.min(table.length, 12); r++) {
+  // ให้คะแนนทีละแถว แล้วเลือกแถวที่ชน keyword มากที่สุดเป็นหัวตาราง
+  // (เดิมหยุดที่แถวแรกที่ชนคำเดียว ทำให้บรรทัดชื่อเรื่องอย่าง
+  //  "บริษัท XYZ — Leadership Competency Framework" ถูกเข้าใจผิดว่าเป็นหัวตาราง)
+  let best = { score: 0, row: -1, cols: { code: -1, comp: -1, level: -1, behavior: -1 } };
+  for (let r = 0; r < Math.min(table.length, 15); r++) {
     const hit = { code: -1, comp: -1, level: -1, behavior: -1 };
+    let score = 0;
     table[r].forEach((cell, c) => {
+      const t = (cell || "").trim();
+      if (!t || t.length > 40) return;          // ช่องหัวตารางเป็นคำสั้น ไม่ใช่ประโยคยาว
       for (const k of ["code", "comp", "level", "behavior"])
-        if (hit[k] === -1 && P5_HINT[k].test(cell)) hit[k] = c;
+        if (hit[k] === -1 && P5_HINT[k].test(t)) { hit[k] = c; score++; }
     });
-    if (hit.comp !== -1 || hit.behavior !== -1) { hr = r; cols = hit; break; }
+    if (score > best.score) best = { score, row: r, cols: hit };
   }
-  if (hr === -1) {                       // ไม่เจอหัวตาราง → เดาจากความยาวข้อความ
-    hr = -1;
-    const width = Math.max(...table.map(r => r.length));
-    const avg = [];
-    for (let c = 0; c < width; c++)
-      avg[c] = table.reduce((a, r) => a + (r[c] || "").length, 0) / table.length;
-    cols.behavior = avg.indexOf(Math.max(...avg));          // คอลัมน์ยาวสุด = behavior
+  if (best.score >= 2) return { headerRow: best.row, cols: best.cols };
+
+  // ไม่เจอหัวตารางชัดเจน → เดาจากความยาวข้อความเฉลี่ยของแต่ละคอลัมน์
+  const width = Math.max(...table.map(r => r.length));
+  const avg = [];
+  for (let c = 0; c < width; c++)
+    avg[c] = table.reduce((a, r) => a + ((r[c] || "").length), 0) / Math.max(1, table.length);
+  const cols = best.score === 1 ? best.cols : { code: -1, comp: -1, level: -1, behavior: -1 };
+  if (cols.behavior === -1) cols.behavior = avg.indexOf(Math.max(...avg));
+  if (cols.comp === -1)
     cols.comp = avg.findIndex((v, i) => i !== cols.behavior && v > 2);
-  }
-  return { headerRow: hr, cols };
+  return { headerRow: best.score === 1 ? best.row : -1, cols };
 }
 
 function p5RowsFromTable(table, headerRow, cols) {
