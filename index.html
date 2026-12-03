@@ -127,6 +127,50 @@
     border-radius:5px; padding:3px 9px; }
   .p5-comp { margin-top:16px; padding-left:14px; border-left:3px solid rgba(16,185,129,.4); }
   .p5-comp-h { font-size:14px; font-weight:800; color:#6ee7b7; margin-bottom:2px; }
+
+  /* ── ตัวจับคอลัมน์จากไฟล์ Excel ── */
+  .p5-map { margin-top:14px; background:rgba(3,26,16,.45); border:1px solid rgba(16,185,129,.25);
+    border-radius:12px; padding:14px 16px; }
+  .p5-map-h { font-size:13px; font-weight:800; color:#6ee7b7; margin-bottom:10px; }
+  .p5-mapr { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .p5-mapf { display:flex; flex-direction:column; gap:5px; font-size:11px; font-weight:700;
+    letter-spacing:.5px; text-transform:none; color:rgba(110,231,183,.85); }
+  .p5-mapf select { background:rgba(3,26,16,.7); border:1px solid rgba(16,185,129,.3);
+    border-radius:8px; padding:9px 11px; color:var(--text); font-family:inherit; font-size:13.5px; }
+  .p5-map-n { font-size:12.5px; color:var(--muted); margin-top:11px; line-height:1.6; }
+  .p5-map-n b { color:var(--text); }
+
+  /* ── แถว expected behavior + ตัวเลือกตอน ── */
+  .p5-brow { margin-top:13px; background:rgba(3,26,16,.4);
+    border:1px solid rgba(16,185,129,.22); border-radius:12px; padding:13px 15px; }
+  .p5-bh { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:9px; }
+  .p5-bid { font-family:'Inter',sans-serif; font-size:11px; font-weight:900; color:#34d399;
+    background:rgba(16,185,129,.16); border-radius:5px; padding:3px 8px; }
+  .p5-blv { font-size:11.5px; font-weight:700; color:#fcd34d;
+    background:rgba(245,158,11,.14); border-radius:5px; padding:3px 9px; }
+  .p5-bx { font-size:14px; font-weight:700; color:var(--text); line-height:1.5; flex:1; min-width:200px; }
+  .p5-pick { display:flex; align-items:flex-start; gap:11px; padding:10px 11px; border-radius:9px;
+    cursor:pointer; border:1px solid transparent; }
+  .p5-pick:hover { background:rgba(16,185,129,.07); border-color:rgba(16,185,129,.25); }
+  .p5-pick input { width:17px; height:17px; margin-top:2px; accent-color:#10b981;
+    cursor:pointer; flex-shrink:0; }
+  .p5-pk { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .p5-pt { font-size:13.5px; font-weight:700; color:var(--text); line-height:1.45; }
+  .p5-pm { font-family:'Inter',sans-serif; font-size:11.5px; color:#6ee7b7; }
+  .p5-pq { font-size:12.5px; color:var(--muted); line-height:1.55; }
+
+  /* ── แถบส่งออก ── */
+  .p5-exp { display:flex; align-items:center; justify-content:space-between; gap:14px;
+    flex-wrap:wrap; margin-top:18px; padding:14px 16px; border-radius:12px;
+    background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.4); }
+  .p5-exp-info { font-size:13px; color:var(--muted); line-height:1.6; }
+  .p5-exp-info b { color:var(--text); font-weight:800; }
+  #p5Export { background:rgba(16,185,129,.25); border:1px solid rgba(16,185,129,.7);
+    color:#6ee7b7; border-radius:10px; padding:12px 24px; font-family:inherit;
+    font-size:14.5px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  #p5Export:hover { filter:brightness(1.3); }
+  #p5By { flex:1; min-width:200px; max-width:320px; background:rgba(3,26,16,.55);
+    border:1px solid rgba(16,185,129,.28); }
   .p5-copy { display:inline-block; margin-top:10px; background:rgba(16,185,129,.14);
     border:1px solid rgba(16,185,129,.45); color:#6ee7b7; border-radius:8px;
     padding:6px 13px; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
@@ -442,17 +486,17 @@
   <div class="controls part5">
     <div class="field">
       <label class="part2-label"><span class="part-tag t5">Type 5</span> Matching Leadership Competency ขององค์กรลูกค้า</label>
-      <div class="p5-sub">วาง Competency ของลูกค้าเข้าไป ระบบจะแนะนำ <b>ตอนที่เนื้อหาตรงที่สุด</b>
+      <div class="p5-sub">วาง Competency ของลูกค้าเข้าไป ระบบจะแนะนำ <b>ตอนที่เนื้อหาตรงที่สุด</b> จากเพลย์ลิสต์ที่กำหนดไว้
         พร้อมช่วงเวลาที่แนะนำ — เทียบด้วยความหมาย ไม่ใช่การจับคำ</div>
 
       <div class="p5-cols">
         <div class="p5-box">
           <div class="p5-h"><span class="p5-tag">5A</span> อัปโหลดไฟล์</div>
-          <div class="p5-note">PDF อ่านข้อความได้ทันที · รูปภาพต้องผ่าน OCR (ช้าและแม่นน้อยกว่า)</div>
+          <div class="p5-note">Excel / CSV อ่านเป็นตารางได้เลย · PDF อ่านข้อความตรง ๆ · รูปภาพต้องผ่าน OCR (ช้าและแม่นน้อยกว่า)</div>
           <label class="p5-drop" for="p5File">
-            <span id="p5FileName">เลือกไฟล์ PDF / PNG / JPG</span>
+            <span id="p5FileName">เลือกไฟล์ XLSX / CSV / PDF / PNG / JPG</span>
           </label>
-          <input type="file" id="p5File" accept=".pdf,.png,.jpg,.jpeg" hidden>
+          <input type="file" id="p5File" accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg" hidden>
         </div>
         <div class="p5-box">
           <div class="p5-h"><span class="p5-tag">5B</span> วางข้อความ</div>
@@ -461,12 +505,19 @@
         </div>
       </div>
 
+      <div id="p5Map"></div>
+
       <div class="p5-acts">
         <button type="button" id="p5Go">ค้นหาตาม Competency</button>
+        <input type="search" id="p5By" placeholder="ชื่อผู้คัดเลือก (ใส่ไว้ในไฟล์ส่งออก)" autocomplete="off">
         <button type="button" class="p5-clear" id="p5Clear">ล้าง</button>
       </div>
       <div class="ft-status" id="p5Status"></div>
       <div id="p5Out"></div>
+      <div class="p5-exp" id="p5Exp" hidden>
+        <div class="p5-exp-info" id="p5ExpInfo"></div>
+        <button type="button" id="p5Export">ส่งออกเป็น Excel (.xlsx)</button>
+      </div>
     </div>
   </div>
 
@@ -1001,7 +1052,7 @@ function hms(sec) {
    ใช้โมเดลตัวเดียวกับตอนคำนวณล่วงหน้า ไม่งั้นเวกเตอร์อยู่คนละปริภูมิ เทียบกันไม่ได้ */
 /* เลขเวอร์ชันของไฟล์ข้อมูล — ต้องบวกเลขนี้ทุกครั้งที่สร้าง
    transcript-index.json / embeddings.* ใหม่ ไม่งั้นเบราว์เซอร์จะใช้ของเก่าที่แคชไว้ */
-const DATA_VERSION = "7";
+const DATA_VERSION = "8";
 const SEM_MODEL = "Xenova/paraphrase-multilingual-MiniLM-L12-v2";
 let SEM = null, SEM_PIPE = null, SEM_BUSY = false;
 const SEM_MAX = 40;
@@ -1210,15 +1261,18 @@ function ytRender(vid, title, s, e) {
   };
 }
 
-/* ═══ Type 5 — จับคู่ Leadership Competency ของลูกค้ากับตอนที่เนื้อหาตรง ═══
-   ใช้เวกเตอร์ชุดเดียวกับ 1B: แปลง competency ของลูกค้าเป็นเวกเตอร์
-   แล้วหาบล็อกที่ความหมายใกล้ที่สุด → รวมเป็นรายตอน → คืน 5 ตอนที่ตรงที่สุด
-   5A รับไฟล์: PDF อ่านข้อความตรง ๆ · รูปภาพต้องผ่าน OCR (ช้าและแม่นน้อยกว่า) */
-let P5_TEXT = "";           // ข้อความที่ดึงได้จากไฟล์ (5A)
-const P5_TOP = 5;
+/* ═══ Type 5 — จับคู่ Leadership Competency ของลูกค้ากับคลิปในเพลย์ลิสต์ ═══
+   รับได้ 2 ทาง: 5A อัปไฟล์ (Excel / CSV / PDF / รูป) · 5B วางข้อความ
+   จับคู่ "รายบรรทัด" ของ expected behavior เพื่อให้ชี้กลับได้ว่าตรงกับข้อไหน
+   ปลายทางคือไฟล์ Excel ที่ทีมงานติ๊กยืนยันแล้ว ส่งให้ลูกค้าได้เลย */
+let P5_ROWS = [];        // [{id, comp, level, behavior}] — บรรทัดที่จะเอาไปจับคู่
+let P5_TABLE = null;     // ตารางดิบจาก Excel/CSV ไว้ให้ผู้ใช้แก้การจับคอลัมน์
+let P5_RESULT = [];      // ผลการจับคู่ + สถานะติ๊กเลือก
+const P5_PER_ROW = 3;    // แนะนำกี่ตอนต่อ 1 expected behavior
 
 function p5Say(m) { el("p5Status").innerHTML = m; }
 
+/* ── อ่านไฟล์แต่ละชนิด ── */
 async function p5ReadPdf(file) {
   p5Say("กำลังอ่าน PDF…");
   const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/build/pdf.min.mjs");
@@ -1231,7 +1285,7 @@ async function p5ReadPdf(file) {
     const c = await (await doc.getPage(i)).getTextContent();
     out.push(c.items.map(x => x.str).join(" "));
   }
-  return out.join("\n").replace(/\s{2,}/g, " ").trim();
+  return out.join("\n");
 }
 
 async function p5ReadImage(file) {
@@ -1244,83 +1298,218 @@ async function p5ReadImage(file) {
   });
   const { data } = await w.recognize(file);
   await w.terminate();
-  return (data.text || "").replace(/\s{2,}/g, " ").trim();
+  return data.text || "";
 }
 
+let XLSX_LIB = null;
+async function xlsx() {
+  if (!XLSX_LIB) XLSX_LIB = await import("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm");
+  return XLSX_LIB;
+}
+
+async function p5ReadSheet(file) {
+  p5Say("กำลังอ่านตาราง…");
+  const X = await xlsx();
+  const wb = X.read(await file.arrayBuffer(), { type: "array" });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const rows = X.utils.sheet_to_json(ws, { header: 1, blankrows: false, defval: "" });
+  return rows.map(r => r.map(c => String(c == null ? "" : c).trim()));
+}
+
+/* ── เดาว่าคอลัมน์ไหนคืออะไร ── */
+const P5_HINT = {
+  comp:     /competency|สมรรถนะ|ความสามารถ|หัวข้อ|ชื่อ\s*competency/i,
+  level:    /level|proficiency|ระดับ|ตำแหน่ง|position|band/i,
+  behavior: /behavio|expected|พฤติกรรม|การแสดงออก|indicator|รายละเอียด|คำอธิบาย/i,
+  code:     /^(id|code|รหัส|no\.?|ลำดับ)$/i,
+};
+
+function p5DetectCols(table) {
+  // หาแถวหัวตาราง = แถวแรกที่ชน keyword อย่างน้อย 1 ตัว
+  let hr = -1, cols = { code: -1, comp: -1, level: -1, behavior: -1 };
+  for (let r = 0; r < Math.min(table.length, 12); r++) {
+    const hit = { code: -1, comp: -1, level: -1, behavior: -1 };
+    table[r].forEach((cell, c) => {
+      for (const k of ["code", "comp", "level", "behavior"])
+        if (hit[k] === -1 && P5_HINT[k].test(cell)) hit[k] = c;
+    });
+    if (hit.comp !== -1 || hit.behavior !== -1) { hr = r; cols = hit; break; }
+  }
+  if (hr === -1) {                       // ไม่เจอหัวตาราง → เดาจากความยาวข้อความ
+    hr = -1;
+    const width = Math.max(...table.map(r => r.length));
+    const avg = [];
+    for (let c = 0; c < width; c++)
+      avg[c] = table.reduce((a, r) => a + (r[c] || "").length, 0) / table.length;
+    cols.behavior = avg.indexOf(Math.max(...avg));          // คอลัมน์ยาวสุด = behavior
+    cols.comp = avg.findIndex((v, i) => i !== cols.behavior && v > 2);
+  }
+  return { headerRow: hr, cols };
+}
+
+function p5RowsFromTable(table, headerRow, cols) {
+  const out = [];
+  const fill = { comp: "", level: "" };                      // merged cell → สืบค่าจากแถวบน
+  for (let r = headerRow + 1; r < table.length; r++) {
+    const row = table[r] || [];
+    const get = i => (i >= 0 ? (row[i] || "").trim() : "");
+    const comp = get(cols.comp) || fill.comp;
+    const level = get(cols.level) || fill.level;
+    const behavior = get(cols.behavior);
+    if (get(cols.comp)) { fill.comp = get(cols.comp); fill.level = ""; }
+    if (get(cols.level)) fill.level = get(cols.level);
+    if (!behavior && !comp) continue;
+    if (!behavior && comp) continue;                          // แถวที่มีแต่ชื่อ competency ข้ามไป
+    out.push({
+      id: get(cols.code) || `R${String(out.length + 1).padStart(3, "0")}`,
+      comp, level, behavior,
+    });
+  }
+  return out;
+}
+
+function p5RowsFromText(text) {
+  const lines = text.split(/\r?\n/).map(x => norm(x)).filter(x => x.length >= 2);
+  const out = [];
+  let comp = "";
+  for (const ln of lines) {
+    // บรรทัดที่เป็นหัวข้อสั้น ๆ ไม่มีบุลเล็ต → ถือเป็นชื่อ competency
+    const bullet = /^[-•·*•]|^\d+[.)]/.test(ln);
+    const short = ln.length <= 48 && !bullet;
+    if (short && !/[.。]$/.test(ln)) {
+      if (ln.includes(",") && ln.split(",").every(b => norm(b).length <= 42)) {
+        ln.split(",").map(x => norm(x)).filter(Boolean).forEach(c =>
+          out.push({ id: `R${String(out.length + 1).padStart(3, "0")}`, comp: c, level: "", behavior: c }));
+        comp = "";
+        continue;
+      }
+      comp = ln;
+      out.push({ id: `R${String(out.length + 1).padStart(3, "0")}`, comp, level: "", behavior: ln });
+      continue;
+    }
+    out.push({
+      id: `R${String(out.length + 1).padStart(3, "0")}`,
+      comp: comp || "(ไม่ระบุ)", level: "",
+      behavior: ln.replace(/^[-•·*•]\s*|^\d+[.)]\s*/, ""),
+    });
+  }
+  return out;
+}
+
+/* ── รับไฟล์ ── */
 async function p5File(file) {
   if (!file) return;
   el("p5FileName").textContent = file.name;
-  P5_TEXT = "";
+  P5_ROWS = []; P5_TABLE = null; el("p5Map").innerHTML = "";
   try {
-    P5_TEXT = /\.pdf$/i.test(file.name) ? await p5ReadPdf(file) : await p5ReadImage(file);
-    if (!P5_TEXT) {
-      p5Say("อ่านข้อความจากไฟล์นี้ไม่ได้ — ถ้าเป็น PDF ที่สแกนมาเป็นภาพ ให้บันทึกเป็นรูปแล้วอัปใหม่ หรือวางข้อความในช่อง 5B");
-      return;
+    if (/\.(xlsx|xls|csv)$/i.test(file.name)) {
+      P5_TABLE = await p5ReadSheet(file);
+      const { headerRow, cols } = p5DetectCols(P5_TABLE);
+      P5_ROWS = p5RowsFromTable(P5_TABLE, headerRow, cols);
+      p5ShowMap(headerRow, cols);
+    } else {
+      const txt = /\.pdf$/i.test(file.name) ? await p5ReadPdf(file) : await p5ReadImage(file);
+      if (!txt.trim()) {
+        p5Say("อ่านข้อความจากไฟล์นี้ไม่ได้ — ถ้าเป็น PDF ที่สแกนมาเป็นภาพ ให้บันทึกเป็นรูปแล้วอัปใหม่ หรือวางข้อความในช่อง 5B");
+        return;
+      }
+      P5_ROWS = p5RowsFromText(txt);
     }
-    p5Say(`อ่านได้ <b style="color:var(--text)">${P5_TEXT.length.toLocaleString()}</b> ตัวอักษร — กดปุ่มค้นหาตาม Competency`);
+    if (!P5_ROWS.length) { p5Say("อ่านไฟล์ได้ แต่ไม่พบบรรทัด expected behavior — ลองตรวจว่าคอลัมน์ถูกจับถูกไหม"); return; }
+    const nc = new Set(P5_ROWS.map(r => r.comp)).size;
+    p5Say(`อ่านได้ <b style="color:var(--text)">${P5_ROWS.length}</b> บรรทัด จาก
+      <b style="color:var(--text)">${nc}</b> competency — กดปุ่มค้นหาตาม Competency`);
   } catch (e) {
     p5Say("อ่านไฟล์ไม่สำเร็จ: " + esc(e.message) + " — ลองวางข้อความในช่อง 5B แทน");
   }
 }
 
-// ตัดข้อความเป็นราย competency
-// รองรับทั้งแบบบรรทัดละข้อ และแบบเขียนติดกันคั่นด้วยจุลภาค เช่น "Collaboration, Integrity, Agile"
-function p5Chunks(text) {
-  const lines = text.split(/[\n;•·|]|(?:\d+[.)])/).map(x => norm(x)).filter(Boolean);
-  const out = [];
-  for (const ln of lines) {
-    // ตัดที่จุลภาคเฉพาะเมื่อทุกชิ้นสั้น = เป็นรายการชื่อ ไม่ใช่ประโยคที่มีจุลภาคคั่นกลาง
-    if (ln.includes(",")) {
-      const bits = ln.split(",").map(x => norm(x)).filter(Boolean);
-      if (bits.length > 1 && bits.every(b => b.length <= 42)) { out.push(...bits); continue; }
-    }
-    out.push(ln);
-  }
-  let parts = out.filter(x => x.length >= 2);
-  if (!parts.length) parts = text.match(/[^.!?]{20,180}/g) || [text];
-  return parts.slice(0, 14);         // จำกัดไว้ไม่ให้คำนวณนานเกิน
+/* ── ให้ผู้ใช้แก้การจับคอลัมน์เองได้ ── */
+function p5ShowMap(headerRow, cols) {
+  if (!P5_TABLE) return;
+  const width = Math.max(...P5_TABLE.map(r => r.length));
+  const head = i => {
+    const h = headerRow >= 0 ? (P5_TABLE[headerRow][i] || "") : "";
+    return h || `คอลัมน์ ${String.fromCharCode(65 + i)}`;
+  };
+  const sel = (key, label) => `<label class="p5-mapf">${label}
+    <select data-map="${key}">
+      <option value="-1">— ไม่มี —</option>
+      ${Array.from({ length: width }, (_, i) =>
+        `<option value="${i}" ${cols[key] === i ? "selected" : ""}>${esc(head(i))}</option>`).join("")}
+    </select></label>`;
+  el("p5Map").innerHTML = `<div class="p5-map">
+    <div class="p5-map-h">ระบบจับคอลัมน์ให้แล้ว — ถ้าไม่ถูกต้องแก้ตรงนี้ได้</div>
+    <div class="p5-mapr">
+      ${sel("code", "รหัส")}${sel("comp", "Competency")}${sel("level", "Level")}${sel("behavior", "Expected behavior")}
+    </div>
+    <div class="p5-map-n" id="p5MapN"></div>
+  </div>`;
+  const refresh = () => {
+    const c = {};
+    el("p5Map").querySelectorAll("select[data-map]").forEach(x => c[x.dataset.map] = +x.value);
+    P5_ROWS = p5RowsFromTable(P5_TABLE, headerRow, c);
+    const nc = new Set(P5_ROWS.map(r => r.comp)).size;
+    el("p5MapN").innerHTML = `อ่านได้ <b>${P5_ROWS.length}</b> บรรทัด จาก <b>${nc}</b> competency` +
+      (P5_ROWS[0] ? ` · ตัวอย่างบรรทัดแรก: ${esc(P5_ROWS[0].behavior.slice(0, 70))}` : "");
+  };
+  el("p5Map").querySelectorAll("select[data-map]").forEach(x => x.addEventListener("change", refresh));
+  refresh();
 }
 
+/* ── จับคู่ ── */
 async function p5Match() {
-  const typed = norm(el("p5Text").value);
-  const src = typed || P5_TEXT;
-  if (!src || src.length < 8) {
+  if (!P5_ROWS.length) {
+    const typed = norm(el("p5Text").value);
+    if (typed.length >= 4) P5_ROWS = p5RowsFromText(typed);
+  }
+  if (!P5_ROWS.length) {
     p5Say("ใส่ competency ก่อน — อัปไฟล์ในช่อง 5A หรือวางข้อความในช่อง 5B"); return;
   }
+  if (P5_ROWS.length > 60) {
+    p5Say(`ไฟล์มี ${P5_ROWS.length} บรรทัด ซึ่งมากเกินกว่าจะคำนวณในเบราว์เซอร์ไหว — ` +
+          `ระบบจะใช้ 60 บรรทัดแรก ถ้าต้องการครบให้แบ่งไฟล์เป็นหลายรอบ`);
+    P5_ROWS = P5_ROWS.slice(0, 60);
+  }
+
   el("p5Go").disabled = true;
   p5Say("กำลังเตรียมโมเดลและคำบรรยาย…");
   const ok = await semInit();
   el("p5Go").disabled = false;
   if (!ok || !FT || !SEM) { p5Say("เตรียมข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง"); return; }
 
-  const chunks = p5Chunks(src);
-  p5Say(`กำลังเทียบ ${chunks.length} หัวข้อกับคำบรรยาย ${FT.blocks.length.toLocaleString()} ช่วง…`);
+  // Type 5 แนะนำเฉพาะคลิปในเพลย์ลิสต์ที่กำหนดไว้เท่านั้น (ธงติดมากับดัชนี)
+  const inPlaylist = ei => FT.eps[ei].length < 3 || FT.eps[ei][2] === 1;
+  const nPL = FT.eps.filter((_, i) => inPlaylist(i)).length;
 
-  // เวกเตอร์ของแต่ละหัวข้อ competency
-  const qv = [];
-  for (const c of chunks) {
-    const o = await SEM_PIPE(c, { pooling: "mean", normalize: true });
-    qv.push(Float32Array.from(o.data));
-  }
-
-  const { count, dim, scale } = SEM.meta, V = SEM.v;
-
-  // นาทีสุดท้ายของแต่ละตอน — ใช้กันไม่ให้ช่วงที่แนะนำเลยความยาวคลิปจริง
   const lastSec = new Map();
   FT.blocks.forEach(([ei, sec]) => {
     if (!lastSec.has(ei) || sec > lastSec.get(ei)) lastSec.set(ei, sec);
   });
 
-  // คะแนนแยกราย competency: ต่อ 1 หัวข้อ เก็บตอนที่ดีที่สุด + นับว่าทั้งตอนมีกี่ช่วงที่เข้าเกณฑ์
+  // เวกเตอร์ของแต่ละบรรทัด — รวมชื่อ competency เข้าไปด้วยเพื่อให้บริบทครบ
+  const qv = [];
+  for (let i = 0; i < P5_ROWS.length; i++) {
+    const r = P5_ROWS[i];
+    const q = [r.comp, r.level, r.behavior].filter(Boolean).join(" — ");
+    p5Say(`กำลังอ่าน competency… ${i + 1}/${P5_ROWS.length}`);
+    const o = await SEM_PIPE(q, { pooling: "mean", normalize: true });
+    qv.push(Float32Array.from(o.data));
+  }
+
+  p5Say(`กำลังเทียบ ${P5_ROWS.length} บรรทัด กับคลิปในเพลย์ลิสต์ ${nPL} คลิป…`);
+  const { count, dim, scale } = SEM.meta, V = SEM.v;
   const HIT = 0.45;
-  const perChunk = chunks.map(() => new Map());
+  const per = P5_ROWS.map(() => new Map());        // ต่อบรรทัด: ep → {score, b, hits}
   for (let b = 0; b < count; b++) {
-    const off = b * dim, ei = FT.blocks[b][0];
+    const ei = FT.blocks[b][0];
+    if (!inPlaylist(ei)) continue;
+    const off = b * dim;
     for (let k = 0; k < qv.length; k++) {
       let dot = 0; const q = qv[k];
       for (let d = 0; d < dim; d++) dot += q[d] * V[off + d];
       dot /= scale;
-      const m = perChunk[k], cur = m.get(ei);
+      const m = per[k], cur = m.get(ei);
       if (!cur) m.set(ei, { score: dot, b, hits: dot >= HIT ? 1 : 0 });
       else {
         if (dot > cur.score) { cur.score = dot; cur.b = b; }
@@ -1329,26 +1518,16 @@ async function p5Match() {
     }
   }
 
-  // Part 1 — ตอบโจทย์ทุก competency รวมกัน: เฉลี่ยคะแนนที่ดีที่สุดของทุกหัวข้อ
-  const eps = new Set(FT.blocks.map(x => x[0]));
-  const combined = [...eps].map(ei => {
-    const per = perChunk.map(m => m.get(ei)?.score ?? 0);
-    const avg = per.reduce((a, b) => a + b, 0) / per.length;
-    const bestK = per.indexOf(Math.max(...per));
-    return { ei, avg, per, bestK, hit: perChunk[bestK].get(ei) };
-  }).filter(x => x.avg > 0.2).sort((a, b) => b.avg - a.avg).slice(0, P5_TOP);
-
-  // Part 2 — แยกราย competency หัวข้อละ 3 ตอน
-  const byComp = chunks.map((c, k) => ({
-    chunk: c,
-    tops: [...perChunk[k].entries()].filter(([, v]) => v.score > 0.2)
-            .sort((a, b) => b[1].score - a[1].score).slice(0, 3),
+  P5_RESULT = P5_ROWS.map((row, k) => ({
+    row,
+    picks: [...per[k].entries()].filter(([, v]) => v.score > 0.2)
+            .sort((a, b) => b[1].score - a[1].score).slice(0, P5_PER_ROW)
+            .map(([ei, hit]) => ({ ei, hit, checked: false })),
   }));
-
-  p5Render(combined, byComp, chunks, lastSec);
+  p5RenderRows(lastSec);
 }
 
-// "3 นาที 0 วินาที" — ความยาวจริงของช่วงที่แนะนำ
+/* ── แสดงผล ── */
 function durTh(sec) {
   sec = Math.max(0, Math.round(sec));
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -1358,88 +1537,124 @@ function durTh(sec) {
 function p5Slot(ei, hit, lastSec) {
   const [vid, title] = FT.eps[ei];
   const [, sec, txt] = FT.blocks[hit.b];
-  const cap = (lastSec.get(ei) ?? sec) + 45;      // ไม่ให้เลยความยาวคลิป
+  const cap = (lastSec.get(ei) ?? sec) + 45;
   const end = Math.min(sec + 180, cap);
   return { vid, title, sec, end, txt, len: end - sec,
            pct: Math.round(Math.max(0, Math.min(1, hit.score)) * 100), hits: hit.hits };
 }
 
-function p5Card(rank, ei, hit, lastSec, why, plainWhy) {
-  const d = p5Slot(ei, hit, lastSec);
-  const g = guestOf(d.vid);
-  const link = `https://www.youtube.com/watch?v=${d.vid}&t=${d.sec}s`;
-  // ข้อความสำหรับปุ่มคัดลอก — จัดรูปแบบให้เอาไปวางในเอกสาร/ข้อเสนอได้เลย
-  const plain = [
-    `${g ? g + " · " : ""}${d.title}`,
-    `ช่วงที่แนะนำ: ${hms(d.sec)} – ${hms(d.end)} (ยาว ${durTh(d.len)})`,
-    `เหตุผล: ${plainWhy} ทั้งตอนมี ${d.hits} ช่วงที่เนื้อหาเข้าเกณฑ์เดียวกัน (ความใกล้เคียง ${d.pct}%)`,
-    `คำพูดช่วงนั้น: ${d.txt.slice(0, 300)}`,
-    `ลิงก์: ${link}`,
-  ].join("\n");
-
-  return `<div class="p5-hit">
-    <div class="p5-rank">${rank}</div>
-    <div class="p5-body">
-      <div class="p5-ep">${g ? `${esc(g)} · ` : ""}${esc(d.title)}</div>
-      <div class="p5-why">
-        <b style="color:#6ee7b7">ช่วงที่แนะนำ:</b> ${esc(hms(d.sec))} – ${esc(hms(d.end))}
-        <span style="opacity:.75">(ยาว ${esc(durTh(d.len))})</span><br>
-        <b style="color:#6ee7b7">ทำไมตอนนี้ถึงเข้ากับ competency นี้:</b> ${why}
-        ทั้งตอนมี <b style="color:var(--text)">${d.hits}</b> ช่วงที่เนื้อหาเข้าเกณฑ์เดียวกัน<br>
-        <span style="opacity:.8">คำพูดช่วงนั้น: ${esc(d.txt.slice(0, 160))}…</span>
-        <button type="button" class="p5-copy" data-copy="${esc(plain)}">คัดลอกเหตุผล</button>
-      </div>
-    </div>
-    <div class="p5-side">
-      <a class="p5-jump" href="${link}" target="_blank" rel="noopener">▶ ${esc(hms(d.sec))}</a>
-      <span class="p5-score">ใกล้เคียง ${d.pct}%</span>
-    </div>
-  </div>`;
-}
-
-function p5Render(combined, byComp, chunks, lastSec) {
-  if (!combined.length) {
+let P5_LAST = null;
+function p5RenderRows(lastSec) {
+  P5_LAST = lastSec;
+  const total = P5_RESULT.reduce((a, r) => a + r.picks.length, 0);
+  if (!total) {
     p5Say("");
     el("p5Out").innerHTML = `<div class="ft-more">ไม่เจอตอนที่เนื้อหาใกล้เคียงพอ —
-      ลองใส่คำอธิบายของแต่ละ competency เพิ่ม ไม่ใช่แค่ชื่อหัวข้อสั้น ๆ</div>`;
+      ลองใส่คำอธิบายพฤติกรรมให้ยาวขึ้น ไม่ใช่แค่ชื่อ competency สั้น ๆ</div>`;
+    el("p5Exp").hidden = true;
     return;
   }
-  p5Say(`เทียบจาก <b style="color:var(--text)">${chunks.length}</b> competency
-    กับคำบรรยาย ${FT.blocks.length.toLocaleString()} ช่วง`);
+  p5Say(`เทียบ <b style="color:var(--text)">${P5_RESULT.length}</b> บรรทัด ได้คำแนะนำรวม
+    <b style="color:var(--text)">${total}</b> ตอน — ติ๊กเลือกตอนที่ฟังแล้วยืนยันว่าใช้ได้`);
 
-  const short = c => esc(c.replace(/\s+/g, " ").slice(0, 64));
+  // จัดกลุ่มตาม competency ให้อ่านง่าย
+  const groups = new Map();
+  P5_RESULT.forEach((res, i) => {
+    const key = res.row.comp || "(ไม่ระบุ)";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push([i, res]);
+  });
 
-  const plain1 = x => `เป็นตอนที่ครอบคลุมหลาย competency พร้อมกัน คะแนนเฉลี่ยทุกหัวข้อ ` +
-    `${Math.round(x.avg * 100)}% และตรงกับ "${chunks[x.bestK].replace(/\s+/g, " ")}" มากที่สุด`;
-  const p1 = combined.map((x, i) => p5Card(i + 1, x.ei, x.hit, lastSec,
-    `เป็นตอนที่ครอบคลุมหลาย competency พร้อมกัน — คะแนนเฉลี่ยทุกหัวข้อ
-     <b style="color:var(--text)">${Math.round(x.avg * 100)}%</b>
-     และตรงกับ "<b style="color:var(--text)">${short(chunks[x.bestK])}</b>" มากที่สุด`,
-    plain1(x))).join("");
+  el("p5Out").innerHTML = [...groups.entries()].map(([comp, list]) => `
+    <div class="p5-comp">
+      <div class="p5-comp-h">${esc(comp)}</div>
+      ${list.map(([i, res]) => {
+        const r = res.row;
+        return `<div class="p5-brow">
+          <div class="p5-bh">
+            <span class="p5-bid">${esc(r.id)}</span>
+            ${r.level ? `<span class="p5-blv">${esc(r.level)}</span>` : ""}
+            <span class="p5-bx">${esc(r.behavior)}</span>
+          </div>
+          ${res.picks.length ? res.picks.map((p, j) => {
+            const d = p5Slot(p.ei, p.hit, lastSec);
+            const g = guestOf(d.vid);
+            return `<label class="p5-pick">
+              <input type="checkbox" data-i="${i}" data-j="${j}" ${p.checked ? "checked" : ""}>
+              <span class="p5-pk">
+                <span class="p5-pt">${g ? `${esc(g)} · ` : ""}${esc(d.title)}</span>
+                <span class="p5-pm">${esc(hms(d.sec))} – ${esc(hms(d.end))}
+                  (ยาว ${esc(durTh(d.len))}) · ใกล้เคียง ${d.pct}% ·
+                  ทั้งตอนมี ${d.hits} ช่วงที่เข้าเกณฑ์เดียวกัน</span>
+                <span class="p5-pq">${esc(d.txt.slice(0, 130))}…</span>
+              </span>
+              <a class="p5-jump" href="https://www.youtube.com/watch?v=${d.vid}&t=${d.sec}s"
+                 target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ ฟัง</a>
+            </label>`;
+          }).join("") : `<div class="ft-more">ไม่เจอตอนที่ตรงกับบรรทัดนี้</div>`}
+        </div>`;
+      }).join("")}
+    </div>`).join("");
 
-  const p2 = byComp.map(c => {
-    if (!c.tops.length) return `<div class="p5-comp">
-      <div class="p5-comp-h">${short(c.chunk)}</div>
-      <div class="ft-more">ไม่เจอตอนที่ตรงกับหัวข้อนี้</div></div>`;
-    return `<div class="p5-comp">
-      <div class="p5-comp-h">${short(c.chunk)}</div>
-      ${c.tops.map(([ei, hit], i) => p5Card(i + 1, ei, hit, lastSec,
-        `ช่วงนี้เป็นจุดที่เนื้อหาใกล้กับหัวข้อ "${short(c.chunk)}" ที่สุดในตอน`,
-        `ช่วงนี้เป็นจุดที่เนื้อหาใกล้กับหัวข้อ "${c.chunk.replace(/\s+/g, " ")}" ที่สุดในตอน`)).join("")}
-    </div>`;
-  }).join("");
+  el("p5Out").querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener("change", e => {
+      P5_RESULT[+e.target.dataset.i].picks[+e.target.dataset.j].checked = e.target.checked;
+      p5ExpInfo();
+    });
+  });
+  el("p5Exp").hidden = false;
+  p5ExpInfo();
+}
 
-  el("p5Out").innerHTML = `
-    <div class="p5-part">
-      <div class="p5-part-h"><span class="p5-part-no">PART 1</span>
-        ตอบโจทย์ทุก competency รวมกัน — แนะนำ ${combined.length} ตอน</div>
-      ${p1}
-    </div>
-    <div class="p5-part">
-      <div class="p5-part-h"><span class="p5-part-no">PART 2</span>
-        แยกราย competency — หัวข้อละ 3 ตอน</div>
-      ${p2}
-    </div>`;
+function p5ExpInfo() {
+  const picked = P5_RESULT.reduce((a, r) => a + r.picks.filter(p => p.checked).length, 0);
+  const rows = P5_RESULT.filter(r => r.picks.some(p => p.checked)).length;
+  el("p5ExpInfo").innerHTML = picked
+    ? `ติ๊กเลือกแล้ว <b>${picked}</b> ตอน ครอบคลุม <b>${rows}</b> บรรทัด — ไฟล์จะมีเฉพาะที่ติ๊ก`
+    : `ยังไม่ได้ติ๊กเลือก — ถ้ากดส่งออกตอนนี้ ไฟล์จะมีคำแนะนำทั้งหมดพร้อมคอลัมน์ให้ไปติ๊กใน Excel เอง`;
+}
+
+/* ── ส่งออก Excel ── */
+async function p5Export() {
+  if (!P5_RESULT.length) return;
+  const by = norm(el("p5By").value) || "(ไม่ระบุ)";
+  const today = new Date().toLocaleDateString("th-TH");
+  const anyChecked = P5_RESULT.some(r => r.picks.some(p => p.checked));
+
+  const aoa = [[
+    "รหัสบรรทัด", "Competency", "Level", "Expected Behavior",
+    "ลำดับที่แนะนำ", "ตอน (EP)", "แขกรับเชิญ", "เวลาเริ่ม", "เวลาจบ", "ความยาว",
+    "ความใกล้เคียง (%)", "จำนวนช่วงที่เข้าเกณฑ์ในตอนนี้", "คำพูดช่วงนั้น",
+    "ลิงก์ YouTube", "ยืนยันแล้ว", "ผู้คัดเลือก", "วันที่",
+  ]];
+  P5_RESULT.forEach(res => {
+    const r = res.row;
+    const use = anyChecked ? res.picks.filter(p => p.checked) : res.picks;
+    if (!use.length) {
+      aoa.push([r.id, r.comp, r.level, r.behavior, "", "ไม่พบตอนที่ตรง",
+                "", "", "", "", "", "", "", "", "", by, today]);
+      return;
+    }
+    use.forEach((p, j) => {
+      const d = p5Slot(p.ei, p.hit, P5_LAST);
+      aoa.push([r.id, r.comp, r.level, r.behavior, j + 1, d.title, guestOf(d.vid) || "",
+                hms(d.sec), hms(d.end), durTh(d.len), d.pct, d.hits,
+                d.txt.slice(0, 300),
+                `https://www.youtube.com/watch?v=${d.vid}&t=${d.sec}s`,
+                p.checked ? "ยืนยันแล้ว" : "", by, today]);
+    });
+  });
+
+  const X = await xlsx();
+  const ws = X.utils.aoa_to_sheet(aoa);
+  ws["!cols"] = [8, 22, 12, 46, 10, 40, 16, 10, 10, 14, 12, 14, 50, 44, 11, 14, 12]
+                  .map(w => ({ wch: w }));
+  ws["!autofilter"] = { ref: X.utils.encode_range({ s: { r: 0, c: 0 },
+                        e: { r: aoa.length - 1, c: aoa[0].length - 1 } }) };
+  const wb = X.utils.book_new();
+  X.utils.book_append_sheet(wb, ws, "Competency Matching");
+  const stamp = new Date().toISOString().slice(0, 10);
+  X.writeFile(wb, `RECIPE Competency Matching ${stamp}.xlsx`);
 }
 
 let ftTimer = null;
@@ -1477,18 +1692,13 @@ el("ytGo").addEventListener("click", ytExtract);
 ["ytFrom","ytTo"].forEach(bindTime);
 el("p5File").addEventListener("change", e => p5File(e.target.files[0]));
 el("p5Go").addEventListener("click", p5Match);
-// ปุ่มคัดลอกเหตุผล — ผูกไว้ที่กล่องผลลัพธ์ เพราะการ์ดถูกสร้างใหม่ทุกครั้งที่ค้นหา
-el("p5Out").addEventListener("click", async ev => {
-  const b = ev.target.closest(".p5-copy");
-  if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "คัดลอกแล้ว ✓"; }
-  catch { b.textContent = "คัดลอกไม่สำเร็จ"; }
-  setTimeout(() => { b.textContent = "คัดลอกเหตุผล"; }, 2000);
-});
+el("p5Export").addEventListener("click", p5Export);
 el("p5Clear").addEventListener("click", () => {
-  P5_TEXT = ""; el("p5Text").value = ""; el("p5File").value = "";
-  el("p5FileName").textContent = "เลือกไฟล์ PDF / PNG / JPG";
-  el("p5Out").innerHTML = ""; el("p5Status").textContent = "";
+  P5_ROWS = []; P5_TABLE = null; P5_RESULT = [];
+  el("p5Text").value = ""; el("p5File").value = "";
+  el("p5FileName").textContent = "เลือกไฟล์ XLSX / CSV / PDF / PNG / JPG";
+  el("p5Map").innerHTML = ""; el("p5Out").innerHTML = "";
+  el("p5Status").textContent = ""; el("p5Exp").hidden = true;
 });
 ["ytUrl","ytFrom","ytTo"].forEach(id =>
   el(id).addEventListener("keydown", e => {
